@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "BookTrack \u2014 T-18 API",
+    "name": "BookTrack — T-18 API",
     "description": "Use a disposable local demo database. Supply credentials and resource IDs in collection variables; DELETE requests remove real local records.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -744,6 +744,34 @@
                   "type": "string"
                 }
               ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update user",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/admin/users/{{user_id}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Edited Reader\",\"email\":\"edited@example.test\"}"
             }
           },
           "response": []

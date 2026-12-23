@@ -1,6 +1,6 @@
 # BookTrack API contract — for all four team members
 
-Base URL: `http://localhost:5000/api`. All 23 agreed business routes are
+Base URL: `http://localhost:5000/api`. All 24 agreed business routes are
 implemented; two separate health-check URLs were added for setup.
 
 ## Requests and responses
@@ -33,7 +33,7 @@ ISO-format strings from the database.
 | 1 | POST | /auth/register | Public | name, email, password |
 | 2 | POST | /auth/login | Public | email, password |
 | 3 | POST | /auth/logout | Authenticated | None |
-| 4 | GET | /books | Authenticated | search, genre (optional query) |
+| 4 | GET | /books | Authenticated | search, genre, page, size (optional) |
 | 5 | GET | /books/:id | Authenticated | None |
 | 6 | POST | /books | Admin | title, author, genre, total_pages |
 | 7 | PUT | /books/:id | Admin | title, author, genre, total_pages |
@@ -53,6 +53,7 @@ ISO-format strings from the database.
 | 21 | DELETE | /reading-records/:id | Owner/admin | None |
 | 22 | GET | /admin/users | Admin | None |
 | 23 | DELETE | /admin/users/:id | Admin | None |
+| 24 | PUT | /admin/users/:id | Admin | name, email |
 
 Replace :id with the real numeric ID. No trailing slash is needed. Example:
 GET /api/books?search=python&genre=Technology
@@ -191,3 +192,5 @@ DATETIME fields must have suitable defaults; reading_records.updated_at should
 update automatically. Cross-table page-count rules are enforced by the backend
 during writes. Supply sample books and clubs, and create sample passwords with
 bcrypt (not MySQL PASSWORD(), MD5, SHA-256, or plaintext).
+
+GET /books with page or size returns data containing items, total, page and size. Page starts at 1. Size defaults to 10 and accepts 1 through 100. Without pagination the response remains an array. PUT /admin/users/:id returns the updated public user fields. Roles cannot be changed here.
