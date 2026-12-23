@@ -1,0 +1,43 @@
+-- Local classroom demo. Run after schema.sql. Existing data is left untouched.
+USE booktrack;
+SET NAMES utf8mb4;
+START TRANSACTION;
+SET @load_demo = (NOT EXISTS (SELECT 1 FROM users) AND NOT EXISTS (SELECT 1 FROM books)
+ AND NOT EXISTS (SELECT 1 FROM clubs) AND NOT EXISTS (SELECT 1 FROM club_members)
+ AND NOT EXISTS (SELECT 1 FROM reading_records));
+INSERT INTO users (id,name,email,password_hash,role) SELECT 1, 'Admin', 'admin@example.test', '$2b$12$pclxrV2pwdEX932OJLxFv.kycJdVM0aohTeB9I2YeHxCmabAXmAti', 'admin' WHERE @load_demo = 1;
+INSERT INTO users (id,name,email,password_hash,role) SELECT 2, 'Maya', 'reader@example.test', '$2b$12$HJdMdIn7IZZmWBgYKJPQPOq7/i8iInt.jfIygss1I6GGxvphMo7Yq', 'user' WHERE @load_demo = 1;
+INSERT INTO users (id,name,email,password_hash,role) SELECT 3, 'Omar', 'omar@example.test', '$2b$12$hotXBEvugtMZNjqIOm8HnuQVtD/n1aFQ5WYx8gXadoCqnkSDuX2K.', 'user' WHERE @load_demo = 1;
+INSERT INTO users (id,name,email,password_hash,role) SELECT 4, 'Lina', 'lina@example.test', '$2b$12$7a7nnpx8jXUWfCRQ6czx/OFB8nk90X1cPJIqkdNdCo2N0ZPD9fTj6', 'user' WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 1, 'The Hobbit', 'J. R. R. Tolkien', 'Fantasy', 310 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 2, 'The Secret Garden', 'Frances Hodgson Burnett', 'Fiction', 288 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 3, 'Pride and Prejudice', 'Jane Austen', 'Romance', 432 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 4, 'Atomic Habits', 'James Clear', 'Self-help', 320 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 5, 'The Night Circus', 'Erin Morgenstern', 'Fantasy', 400 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 6, 'The Thursday Murder Club', 'Richard Osman', 'Mystery', 368 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 7, 'Dune', 'Frank Herbert', 'Science fiction', 688 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 8, 'Frankenstein', 'Mary Shelley', 'Classics', 280 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 9, 'Little Women', 'Louisa May Alcott', 'Classics', 544 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 10, 'Jane Eyre', 'Charlotte Bronte', 'Classics', 532 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 11, 'The Martian', 'Andy Weir', 'Science fiction', 384 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 12, 'The Little Prince', 'Antoine de Saint-Exupery', 'Fiction', 96 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 13, 'A Brief History of Time', 'Stephen Hawking', 'Science', 256 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 14, 'The Adventures of Sherlock Holmes', 'Arthur Conan Doyle', 'Mystery', 320 WHERE @load_demo = 1;
+INSERT INTO books (id,title,author,genre,total_pages) SELECT 15, 'The Alchemist', 'Paulo Coelho', 'Fiction', 208 WHERE @load_demo = 1;
+INSERT INTO clubs (id,name,description,created_by) SELECT 1, 'Weekend Readers', 'Discuss our favourite books every Saturday.', 2 WHERE @load_demo = 1;
+INSERT INTO clubs (id,name,description,created_by) SELECT 2, 'Mystery Shelf', 'Read detective stories and compare clues.', 3 WHERE @load_demo = 1;
+INSERT INTO clubs (id,name,description,created_by) SELECT 3, 'Beyond Earth', 'Explore science and science fiction.', 4 WHERE @load_demo = 1;
+INSERT INTO club_members (club_id,user_id) SELECT 1, 2 WHERE @load_demo = 1;
+INSERT INTO club_members (club_id,user_id) SELECT 1, 3 WHERE @load_demo = 1;
+INSERT INTO club_members (club_id,user_id) SELECT 2, 3 WHERE @load_demo = 1;
+INSERT INTO club_members (club_id,user_id) SELECT 2, 2 WHERE @load_demo = 1;
+INSERT INTO club_members (club_id,user_id) SELECT 2, 4 WHERE @load_demo = 1;
+INSERT INTO club_members (club_id,user_id) SELECT 3, 4 WHERE @load_demo = 1;
+INSERT INTO club_members (club_id,user_id) SELECT 3, 3 WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 2, 1, 155, 'reading' WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 2, 2, 288, 'completed' WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 2, 3, 0, 'not_started' WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 3, 6, 92, 'reading' WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 4, 7, 344, 'reading' WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 3, 14, 320, 'completed' WHERE @load_demo = 1;
+COMMIT;

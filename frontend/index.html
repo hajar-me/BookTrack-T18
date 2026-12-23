@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | BookTrack</title>
+<link href="vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-page="index" data-protected="false">
+<nav class="navbar navbar-expand-lg navbar-dark"><div class="container">
+<a class="navbar-brand" href="index.html">Book<span>Track</span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNav">
+<div class="navbar-nav me-auto">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link requires-user" href="dashboard.html" hidden>Dashboard</a>
+<a class="nav-link requires-user" href="books.html" hidden>Books</a>
+<a class="nav-link requires-user" href="progress.html" hidden>Reading tracker</a>
+<a class="nav-link requires-user" href="clubs.html" hidden>Book clubs</a>
+<a class="nav-link requires-admin" href="admin.html" hidden>Admin</a>
+</div><div class="nav-actions d-flex gap-2 align-items-center">
+<a class="btn btn-outline-light btn-sm guest-only" href="login.html">Login</a>
+<a class="btn btn-light btn-sm guest-only" href="register.html">Join</a>
+<span id="navUser" class="requires-user nav-user" hidden></span>
+<button class="btn btn-outline-light btn-sm requires-user" id="logoutBtn" type="button" hidden>Log out</button>
+</div></div></div></nav>
+<main class="container page-wrap">
+<header class="page-header"><h1>Your next chapter starts here</h1><p>Discover books, track your reading, and connect with readers who love the same stories.</p></header>
+<div id="alertArea" aria-live="polite"></div>
+
+<section class="hero">
+<div><h1>Every great story<br><em>brings us together.</em></h1>
+<p>Build your reading habit, discover your next favourite book, and share the journey with a community of readers.</p>
+<a class="btn btn-primary btn-lg" id="exploreLink" href="login.html">Explore books</a>
+<a class="btn btn-outline-secondary btn-lg guest-only" href="register.html">Create account</a></div>
+<div class="hero-art" aria-hidden="true"><div class="book-stack"><span>THE<br>ART OF<br>READING</span><span>FIND YOUR<br>NEXT STORY</span><span>ONE PAGE<br>AT A TIME</span></div></div>
+</section>
+<div class="stats-grid"><article class="stat"><b>Discover</b><span>Explore a growing book collection.</span></article><article class="stat"><b>Track</b><span>Keep your reading progress in one place.</span></article><article class="stat"><b>Connect</b><span>Meet readers and join book clubs.</span></article></div>
+</main>
+<footer><div class="container">© 2026 BookTrack · Book Club &amp; Reading Tracker</div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script></body></html>

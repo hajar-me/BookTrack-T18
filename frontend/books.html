@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Library | BookTrack</title>
+<link href="vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-page="books" data-protected="true">
+<nav class="navbar navbar-expand-lg navbar-dark"><div class="container">
+<a class="navbar-brand" href="index.html">Book<span>Track</span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNav">
+<div class="navbar-nav me-auto">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link requires-user" href="dashboard.html" hidden>Dashboard</a>
+<a class="nav-link requires-user" href="books.html" hidden>Books</a>
+<a class="nav-link requires-user" href="progress.html" hidden>Reading tracker</a>
+<a class="nav-link requires-user" href="clubs.html" hidden>Book clubs</a>
+<a class="nav-link requires-admin" href="admin.html" hidden>Admin</a>
+</div><div class="nav-actions d-flex gap-2 align-items-center">
+<a class="btn btn-outline-light btn-sm guest-only" href="login.html">Login</a>
+<a class="btn btn-light btn-sm guest-only" href="register.html">Join</a>
+<span id="navUser" class="requires-user nav-user" hidden></span>
+<button class="btn btn-outline-light btn-sm requires-user" id="logoutBtn" type="button" hidden>Log out</button>
+</div></div></div></nav>
+<main class="container page-wrap" hidden>
+<header class="page-header"><h1>Explore the library</h1><p>Find your next favourite book.</p></header>
+<div id="alertArea" aria-live="polite"></div>
+<section class="panel requires-admin" id="bookEditor" hidden><h2 id="bookFormHeading">Add a book</h2>
+<form id="bookForm" class="editor-form">
+<label>Title<input class="form-control" name="title" maxlength="200" required></label>
+<label>Author<input class="form-control" name="author" maxlength="100" required></label>
+<label>Genre<input class="form-control" name="genre" maxlength="100" required></label>
+<label>Total pages<input class="form-control" type="number" name="total_pages" min="1" max="2147483647" required></label>
+<div class="action-row"><button type="submit" class="btn btn-primary">Save book</button><button type="button" id="cancelBookEdit" class="btn btn-outline-secondary" hidden>Cancel edit</button></div>
+</form></section>
+<section class="panel"><div class="toolbar">
+<label class="filter-label">Search<input id="bookSearch" class="form-control" placeholder="Title, author or genre"></label>
+<label class="filter-label">Genre<select id="genreFilter" class="form-select"><option value="">All genres</option></select></label>
+</div><div id="bookGrid" class="book-grid"><p class="muted">Loading books…</p></div></section>
+</main>
+<footer><div class="container">© 2026 BookTrack · Book Club &amp; Reading Tracker</div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script></body></html>

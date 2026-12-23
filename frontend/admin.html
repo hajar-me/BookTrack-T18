@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | BookTrack</title>
+<link href="vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-page="admin" data-protected="true">
+<nav class="navbar navbar-expand-lg navbar-dark"><div class="container">
+<a class="navbar-brand" href="index.html">Book<span>Track</span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNav">
+<div class="navbar-nav me-auto">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link requires-user" href="dashboard.html" hidden>Dashboard</a>
+<a class="nav-link requires-user" href="books.html" hidden>Books</a>
+<a class="nav-link requires-user" href="progress.html" hidden>Reading tracker</a>
+<a class="nav-link requires-user" href="clubs.html" hidden>Book clubs</a>
+<a class="nav-link requires-admin" href="admin.html" hidden>Admin</a>
+</div><div class="nav-actions d-flex gap-2 align-items-center">
+<a class="btn btn-outline-light btn-sm guest-only" href="login.html">Login</a>
+<a class="btn btn-light btn-sm guest-only" href="register.html">Join</a>
+<span id="navUser" class="requires-user nav-user" hidden></span>
+<button class="btn btn-outline-light btn-sm requires-user" id="logoutBtn" type="button" hidden>Log out</button>
+</div></div></div></nav>
+<main class="container page-wrap" hidden>
+<header class="page-header"><h1>Administration</h1><p>Manage the platform’s books, members, clubs and reading records.</p></header>
+<div id="alertArea" aria-live="polite"></div>
+
+<div id="adminStats" class="stats-grid four-stats"><p class="muted">Loading statistics…</p></div>
+<div class="admin-links"><a class="btn btn-primary" href="books.html">Manage book catalogue</a> <a class="btn btn-outline-secondary" href="clubs.html">Manage book clubs</a></div>
+<section class="panel"><h2>Registered members</h2><div id="adminUsers"><p class="muted">Loading users…</p></div></section>
+<section class="panel"><h2 id="adminRecordHeading">All reading records</h2>
+<form id="adminProgressForm" class="editor-form" hidden><p id="adminRecordLabel"></p><label>Pages read<input class="form-control" type="number" name="pages_read" min="0" max="2147483647" required></label><div class="action-row"><button type="submit" class="btn btn-primary">Update reading progress</button><button type="button" id="cancelAdminProgressEdit" class="btn btn-outline-secondary">Cancel</button></div></form>
+<div id="adminRecords"><p class="muted">Loading reading records…</p></div></section>
+</main>
+<footer><div class="container">© 2026 BookTrack · Book Club &amp; Reading Tracker</div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script></body></html>
