@@ -1,44 +1,96 @@
-# Team Git workflow
+# BookTrack — Team Contribution Guide
 
-## Repository setup
+## Repository Information
 
-The BookTrack project was imported after the initial version was working. The history includes the imported baseline and AI-assisted changes. New work should be committed by the person performing and reviewing it.
+- Project: BookTrack (T-18)
+- Group: 23
+- Repository owner: Ennaji Hajar
+- Main branch: main
+- Visibility: Private
 
-1. Run Publish_GitHub.bat to create the private repository, or use VS Code's Source Control to publish it.
-2. From the repository Settings → Collaborators, invite PrincessAVincent, hallyyeva2606-afk and Rannnisfootstool (confirm the spelling against their profiles). Arrange access for the instructor. Each member must accept the invitation.
+Repository: https://github.com/hajar-me/BookTrack-T18
 
-   Planned private repository: https://github.com/hajar-me/BookTrack-T18 (not published yet).
-3. Each member clones the repository after accepting the invitation and configures Git using their own name and GitHub-associated email. Do not copy another member’s identity or rewrite the existing history to assign work to others.
+## Team Responsibilities
 
-## Making a change
+| Member | GitHub | Responsibility |
+| --- | --- | --- |
+| Princess A Vincent | PrincessAVincent | Frontend development and interface design |
+| Hallyyeva Aknur | hallyyeva2606-afk | Frontend development, JavaScript and testing documentation |
+| Ennaji Hajar | hajar-me | Backend development, authentication, user management and database integration |
+| Githuki Mark Gachoka | Rannnisfootstool | Backend development, club management, reading records and database design |
 
-Create a branch for one feature or fix:
+All four members have access to the shared repository.
 
-```bash
-git pull --ff-only
-git switch -c feature/short-purpose
-```
+## Getting Started
 
-After reviewing and testing the change:
-
-```bash
-git status
-git add <changed-files>
-git commit -m "Describe the change"
-git push -u origin feature/short-purpose
-```
-
-Open a pull request and ask a teammate to review it before merging.
-
-Keep the environment file, virtual environment, personal database exports and real credentials outside Git. Only the sample configuration and demo data belong in the repository.
-
-## Group review
-
-Use docs/TEAM_REVIEW.md to agree on the remaining review tasks. Each member should test their assigned part, record the result and commit meaningful changes. Check the history with:
+Each team member should clone the repository:
 
 ```bash
-git log --oneline
-git shortlog -sn --all
+git clone https://github.com/hajar-me/BookTrack-T18.git
 ```
 
-The course requires at least 20 meaningful commits and individual participation.
+Open the BookTrack project folder in VS Code and follow the instructions in [START_HERE.md](START_HERE.md).
+
+## Development Workflow
+
+Before making changes, synchronize the local repository:
+
+```bash
+git pull
+```
+
+Create a separate branch for a feature or improvement:
+
+```bash
+git switch -c feature/feature-name
+```
+
+After completing and testing the changes:
+
+```bash
+git add .
+git commit -m "Describe the completed change"
+git push -u origin feature/feature-name
+```
+
+Create a pull request and request a review from another team member before merging.
+
+## Contribution Guidelines
+
+- Each member is responsible for reviewing and testing their assigned components.
+- Commit messages should clearly describe the changes made.
+- Members should commit their own work using their individual GitHub accounts.
+- Test relevant functionality before submitting changes.
+- Coordinate shared changes to avoid conflicts.
+- Keep the existing development history intact.
+- Follow the development acknowledgments in [README.md](README.md).
+
+## Security and Configuration
+
+Do not upload private or generated files, including:
+
+- Local environment files containing credentials.
+- Python virtual environments.
+- Personal database exports.
+- Temporary files and cache directories.
+- Passwords, private keys or authentication tokens.
+
+Use the provided sample configuration and database scripts for local development.
+
+## Testing and Documentation
+
+Each member should verify their assigned functionality and record their results in [TEAM_REVIEW.md](docs/TEAM_REVIEW.md).
+
+The final project includes:
+
+- D1 — Software Requirements Specification.
+- D2 — System Design and Development Report.
+- D3 — Test Report.
+- D4 — Project Presentation.
+- D5 — Complete Source Code.
+
+All members should review the final deliverables before submission.
+
+## Final Submission
+
+The project coordinator is responsible for integrating reviewed changes, verifying the complete application, organizing the final submission package and providing repository access to the instructor.
