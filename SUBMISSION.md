@@ -1,7 +1,10 @@
-# Before handing in T-18
+# Final submission checklist
 
-1. Extract the entire folder, keeping .git. Start XAMPP MySQL, then double-click Start_BookTrack.bat. A previous local booktrack database is reused. Back it up before changing records.
-2. Open the editable deck at https://chatgpt.com/space/page_405258404bd08191823dafe9cd963180 . Verify the roles on slides 14 and 15 and add the other three names and student IDs. Export PowerPoint to docs/D4_BookTrack.pptx. The PDF is the offline rehearsal copy.
-3. Install Git for Windows and GitHub CLI if missing. Double-click Publish_GitHub.bat and authenticate as hajar-me on GitHub. It creates a new private BookTrack-T18 repository and pushes committed files only. If the repository already exists, consult CONTRIBUTING.md before pushing. Invite the team and arrange instructor access.
-4. Use each member's own account for genuine contributions. Check the history with git shortlog -sn HEAD. The assistant commits document this preparation work. The course calls for 20+ meaningful commits and individual participation. Explain AI assistance and review the code together.
-5. The handout assumes two students. Confirm permission for four and the required ID order. From this folder run python package_submission.py after saving the PPTX and committing the final reviewed files. Use the resulting ZIP for the teacher. Keep the Git working copy separately.
+1. Run BookTrack on the presentation laptop with XAMPP MySQL and Start_BookTrack.bat.
+2. Complete docs/TEAM_REVIEW.md and confirm the student names, IDs and contributions.
+3. Open the [editable presentation](https://chatgpt.com/space/page_405258404bd08191823dafe9cd963180). Update slides 14 and 15 and export the final PowerPoint to docs/D4_BookTrack.pptx. The PDF is a rehearsal copy.
+4. Publish the project to the private GitHub repository using Publish_GitHub.bat. Invite the group and make sure the instructor has access. Review the real commit history and participation.
+5. Confirm the four-person ZIP naming format with the teacher. The course handout gives an example for two students.
+6. Commit the reviewed files, then run `python package_submission.py` from the project folder. Enter the student IDs in the approved order. Submit the resulting ZIP through the teacher's designated channel.
+
+Keep the working project with its Git history as a separate copy. The final archive contains the required reports, presentation and source code.

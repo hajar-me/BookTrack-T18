@@ -1,40 +1,50 @@
-# BookTrack backend
+# Backend
 
-See ../START_HERE.md for Windows setup, database import and sample accounts. Run python -m pytest -q in this folder for isolated tests.
+The backend is a Flask REST API. It receives requests from the frontend and reads or updates records in MySQL.
 
-## 6. Files
+## Files
 
-- app.py — application factory, API registration, JSON error handlers.
-- config.py and db.py configure the database and request sessions.
-- services/ contains business rules. repository.py and models.py handle database access with SQLAlchemy and PyMySQL.
-- routes/ — five modules for authentication, books, clubs, reading, admins.
-- utils/ — JWT, password hashing, authorization, validation and JSON responses.
-- setup_local.py — generates private local environment settings.
-- create_admin.py — optional secure local admin setup.
-- tests/ — developer tests, separate from the final team test report.
-- ../database/schema.sql — shared MySQL/MariaDB schema.
+| File or folder | Purpose |
+| --- | --- |
+| app.py | Creates the Flask app and registers API routes |
+| config.py | Loads settings from the environment |
+| db.py | Configures the database engine and request sessions |
+| routes/ | HTTP endpoints for authentication, books, clubs, tracker and admin |
+| services/ | Business rules and operations |
+| repository.py | Database queries and persistence |
+| models.py | SQLAlchemy models for the five database tables |
+| utils/ | Validation, authentication, authorization and API response helpers |
+| setup_local.py | Sets up local environment variables |
+| prepare_demo.py | Initializes the database if needed |
+| create_admin.py | Creates a local administrator account |
+| tests/ | Automated test cases |
 
-## 7. Commit and collaboration
+## Example request
 
-Commit source, .env.example, requirements.txt, and API docs to the team's
-repository. Never commit .env, .venv, cache folders, real credentials or JWTs.
-Keep the root project's .gitignore too. Use actual meaningful commits for the
-work you perform; don't fabricate Git history.
+The reading tracker sends a PUT request to /api/reading-records/:id with the number of pages read.
 
-## 8. Local demo limitations and decisions
+The route calls the reading service. The service validates the record, checks permissions and calculates the percentage. It saves the update through the repository. The frontend receives a JSON response and displays the new progress.
 
-- JWT revocation uses an in-memory blocklist. It resets on restart and is not
-  shared across processes; a production app would use persistent revocation.
-- The development server binds only to 127.0.0.1 and disables debug mode.
+See API_GUIDE.md for request and response examples.
+
+## Testing
+
+From the backend folder, use:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Tests use isolated data. TEST_NOTES.md records the completed developer checks. The group can record its own test results using docs/MANUAL_TEST_PLAN.md.
+
+## Notes and limitations
+
+- Authentication uses JWTs and passwords are stored as bcrypt hashes.
+- Logout revocation is stored in memory and resets on restart.
+- The development server is for local use only.
 - An administrator cannot delete their own account.
-- A club creator automatically joins the club. Leaving does not transfer ownership.
-- Book page-count changes that invalidate reading progress are rejected; valid
-  changes recalculate status for affected records.
-- Dashboard stats are derived from existing list endpoints, not extra endpoints.
-- Admins can update/delete any reading record; creating a record adds it to the
-  logged-in admin's own tracker. Admin listing defaults to all records;
-  use ?scope=mine for their personal dashboard and reading tracker.
-- All business endpoints require bearer authentication. Health and registration/
-  login endpoints are public.
-- Backend features and contracts follow the shared prompt. The selected Flask
-  and plain-JavaScript stack still depends on teacher approval if required.
+- A club's creator automatically joins the club. Leaving does not transfer ownership.
+- Book page-count edits cannot invalidate existing reading records.
+- Admins can update or delete any reading record. Creating a record adds it to the current account.
+- The dashboard uses the existing list endpoints. Add scope=mine for an administrator's personal records.
+- Only the health checks, login and registration are public.

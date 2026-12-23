@@ -24,3 +24,6 @@ Thumbs.db
 *.log
 *.bak
 *.dump
+
+# Local submission archives
+*_T-18.zip

@@ -1,56 +1,77 @@
-# BookTrack — T-18 Book Club & Reading Tracker
+# BookTrack
 
-A classroom full-stack application for browsing books, tracking reading progress, and managing book clubs. Administrators manage the catalogue, accounts, clubs, and reading records.
+**Software Project Training | Topic T-18 — Book Club & Reading Tracker**
 
-## Prerequisites and quick start
+BookTrack is a web application for readers who want to keep track of their books and reading progress. Readers can browse the catalogue, join book clubs and manage their personal reading records. An administrator can manage books, accounts and records.
 
-- Windows, Python 3, XAMPP with MySQL/MariaDB, and an internet connection for the first dependency installation.
-- Start MySQL in XAMPP; make sure ports 5000 and 5500 are free.
-- Double-click `Start_BookTrack.bat`. Keep both server windows open.
-- Open http://127.0.0.1:5500/index.html.
-- For manual setup, database import, and troubleshooting, see [START_HERE.md](START_HERE.md).
+## Team
 
-For a fresh, seeded **local demonstration only**:
+The project is a four-member group assignment. Hajar Ennaji is responsible for backend work. The group should complete the names and confirm each person's actual contributions in [the team review sheet](docs/TEAM_REVIEW.md).
 
-| Role | Email | Demo password |
+## Technologies
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | HTML, CSS, Bootstrap, JavaScript |
+| Backend | Python, Flask, SQLAlchemy, PyMySQL |
+| Database | MySQL (also tested with MariaDB) |
+
+The browser sends HTTP requests to the Flask API. API routes call service functions, which apply the business rules. SQLAlchemy and PyMySQL handle access to the database.
+
+## Main features
+
+- Register, log in and log out.
+- Browse, search and filter the book catalogue.
+- Open a book's details and record reading progress.
+- Create a book club, join or leave a club and view members.
+- Manage books and accounts with administrator permissions.
+
+## Run locally
+
+Requirements: Python 3, XAMPP with MySQL/MariaDB and an internet connection for the first installation.
+
+1. Start MySQL in XAMPP.
+2. Run `Start_BookTrack.bat` from the project folder.
+3. Keep the two server windows open.
+4. Open http://127.0.0.1:5500/index.html.
+
+Flask runs on port 5000 and the frontend runs on port 5500. For manual setup, see [START_HERE.md](START_HERE.md).
+
+### Sample accounts
+
+| Role | Email | Password |
 | --- | --- | --- |
 | Administrator | admin@example.test | AdminDemo42! |
 | Reader | reader@example.test | ReaderDemo42! |
 
-Never use these sample passwords on a public deployment. Existing installations may have different local accounts. Never commit your actual `.env`, JWTs, personal database exports, or real credentials.
+These accounts are for a fresh local demo database. If BookTrack already exists in MySQL, the launcher keeps its data. Use the existing accounts in that case. Do not reuse the sample passwords or publish private environment settings.
 
-## Architecture and features
+## Folder structure
 
-- **Frontend:** nine HTML pages, CSS, Bootstrap 5, vanilla JavaScript and Fetch API.
-- **Backend:** Python Flask REST API (24 business routes), SQLAlchemy, PyMySQL, JWT, bcrypt, input validation and role checks.
-- **Database:** MySQL/MariaDB, five related tables with foreign keys.
-- **Modules:** book catalogue (CRUD, search and filter), reading tracker (CRUD and calculated progress), book clubs (CRUD and membership).
-- **Authentication:** registration, login and logout, user and administrator roles.
+| Folder | Contents |
+| --- | --- |
+| frontend/ | HTML pages, styles, JavaScript and Bootstrap |
+| backend/ | Flask application, API routes, services, models and tests |
+| database/ | Schema, seed data and combined installation SQL |
+| docs/ | Requirements, design and testing reports, slides and test evidence |
+| qa/ | Browser test script |
 
-## Project files
-
-- `frontend/`: browser interface.
-- `backend/`: Flask application, routes, tests, and setup.
-- `database/schema.sql`: database schema.
-- `database/seed.sql`: classroom demo data.
-- `database/booktrack.sql`: combined schema and seed initialization.
-- [API guide](backend/API_GUIDE.md) and Postman collection in `backend/`.
-- [Developer test notes](backend/TEST_NOTES.md).
+The database has five related tables: users, books, clubs, club_members and reading_records. The API has 24 business endpoints. See [API guide](backend/API_GUIDE.md) for the routes and examples.
 
 ## Testing
 
-From the backend directory, with the virtual environment prepared:
+From the backend folder, using its virtual environment:
 
-    python -m pytest -q
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
-The automated test fixture uses isolated data and does not modify the live classroom database. Record your team's actual manual test results separately.
+The automated verification on 23 December 2026 passed 25 pytest cases and 23 browser checks. Details and evidence are in [the test notes](backend/TEST_NOTES.md) and docs. Each team member should also run the project and record their own checks.
 
-## Credits and limitations
+## References and assistance
 
-The interface is adapted from the team's Chapter & Co. prototype, with AI-assisted implementation and integration. Bootstrap 5.3.3 is supplied under the MIT license (see `frontend/vendor/BOOTSTRAP-LICENSE.txt`). Optional fonts are Google Fonts. See [backend README](backend/README.md) for known local-demo limitations, including in-memory JWT revocation.
+The frontend is based on the group's Chapter & Co. prototype. ChatGPT assisted with implementation, integration, refactoring, tests and documentation. The repository history records both the imported project and assisted revisions. Individual contributions should be recorded as the team completes and reviews its work.
 
-This repository starts from the already integrated project; the imported baseline is not a reconstruction of past development history.
+Bootstrap 5.3.3 is included under the MIT license (frontend/vendor/BOOTSTRAP-LICENSE.txt). The frontend also uses optional Google Fonts.
 
-## Course materials
-
-See docs for D1 requirements, D2 design and development, D3 test results and D4 slides. The manual plan is a blank worksheet for the team's separate rehearsal. DEFENSE.md gives a ten-minute walkthrough. See SUBMISSION.md for packaging and publishing. The project includes AI-assisted refactoring, tests and documentation. Everyone should review and explain the code they submit.
+This application is intended for a local classroom demonstration. See [backend notes](backend/README.md) for the limitations.

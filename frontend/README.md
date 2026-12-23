@@ -1,20 +1,21 @@
-# BookTrack frontend
+# Frontend
 
-Adapted from the team's Chapter & Co. prototype, using HTML, CSS, Bootstrap 5
-and vanilla JavaScript. The nine pages now use Flask REST endpoints rather than
-browser-only demo tables. Start the server on port 5500 from this folder:
+The interface is based on the group's Chapter & Co. prototype. It uses HTML, CSS, Bootstrap 5 and JavaScript. The pages communicate with the Flask API using Fetch.
 
-    python -m http.server 5500
+## Run the frontend
 
-Open http://127.0.0.1:5500/index.html with Flask running on port 5000 and the
-team's MySQL database initialized. See ../START_HERE.md for full setup.
+Run the following command from this folder:
 
-The token and current user metadata are kept in sessionStorage; all real
-data and authentication are managed by the backend. No fixed credentials
-or demo datasets are included in this frontend. Login/register use jwt
-authentication from the Flask backend and admin links are role-filtered.
-See ../backend/API_GUIDE.md for all paths and request/response field names.
+```powershell
+python -m http.server 5500 --bind 127.0.0.1
+```
 
-Bootstrap 5.3.3 is vendored in vendor/ (MIT license included); Google Fonts
-from the original design are optional. No React, Node build, Spring Boot,
-or server-side templating is used.
+Open http://127.0.0.1:5500/index.html. The Flask API must also be running on port 5000 with MySQL available. See ../START_HERE.md for the full setup.
+
+## Authentication and data
+
+After login, the current user and JWT are stored in sessionStorage. Protected requests send the token to the API. The interface displays administrator actions based on the current role, and the backend checks permissions for every protected operation.
+
+The JavaScript loads books, clubs, users and reading records from the API. The endpoint list is in ../backend/API_GUIDE.md.
+
+Bootstrap 5.3.3 is included in vendor/ with its MIT license.
