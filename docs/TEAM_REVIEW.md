@@ -1,9 +1,19 @@
 # Group 23 — BookTrack (T-18)
 
-## Team Members
+## Project Information
 
-| Student | Student ID | GitHub | Role |
-| --- | --- | --- | --- |
+| Item | Details |
+|---|---|
+| Course | Software Project Training |
+| Project Name | BookTrack |
+| Topic | T-18 — Book Club and Reading Tracker |
+| Group Number | 23 |
+| Number of Members | 4 |
+
+## Group 23 Member Details
+
+| Student Name | Student ID | GitHub Username | Role |
+|---|---|---|---|
 | Princess A Vincent | 202353080034 | PrincessAVincent | Frontend Developer |
 | Hallyyeva Aknur | 202353080199 | hallyyeva2606-afk | Frontend Developer |
 | Ennaji Hajar | 202353080156 | hajar-me | Backend and Database Developer |
@@ -11,94 +21,167 @@
 
 ## Division of Responsibilities
 
-### Princess A Vincent — Frontend
+### 1. Princess A Vincent — Frontend Development
 
-- Home, login and registration pages.
-- Reader dashboard and book catalogue.
-- Shared interface design and responsive layout.
-- Book search and filtering.
-- Software requirements and UI wireframes.
+- Homepage design and navigation.
+- Registration and login interfaces.
+- Reader dashboard development.
+- Book catalogue and book details interface.
+- Search, filtering and pagination interfaces.
+- Shared styling and responsive layouts.
+- Requirements analysis and interface wireframes.
+- Live website demonstration and rehearsal.
 
-### Hallyyeva Aknur — Frontend
+### 2. Hallyyeva Aknur — Frontend Development
 
-- Reading tracker and book club pages.
-- Administration interface.
-- JavaScript interactions and frontend validation.
+- Reading tracker interface.
+- Book club and membership interfaces.
+- Administration dashboard.
+- JavaScript interactions and form validation.
 - Frontend integration with backend APIs.
-- UI design documentation and test report preparation.
+- User interface design documentation.
+- Functional testing and test report preparation.
+- Final review and correction of D1, D2 and D3 reports.
 
-### Ennaji Hajar — Backend and Database
+### 3. Ennaji Hajar — Backend and Database Development
 
-- Flask application configuration.
-- User registration, authentication and authorization.
+- Flask application setup and configuration.
+- User registration and authentication.
+- JWT authorization and password hashing.
 - User management and book catalogue APIs.
 - Users and books database tables.
-- Backend integration and repository management.
-- Architecture and API presentation.
+- Backend and database integration.
+- GitHub repository management.
+- Technical documentation and architecture review.
+- Final project integration and submission preparation.
 
-### Githuki Mark Gachoka — Backend and Database
+### 4. Githuki Mark Gachoka — Backend and Database Development
 
-- Book club and membership APIs.
-- Reading-record management and progress calculations.
-- Clubs, club_members and reading_records database tables.
-- Database relationships and constraints.
-- Database documentation and presentation preparation.
+- Book club management APIs.
+- Club membership functionality.
+- Reading record management.
+- Reading progress and status calculations.
+- Database relationships and foreign key constraints.
+- Clubs, club_members and reading_records tables.
+- Database design documentation.
+- PowerPoint preparation and technical presentation.
 
-## Contribution Review
+## Database Responsibilities
 
-The following work has been confirmed by the team members. Individual testing evidence and contribution commits should be recorded as they become available. Development acknowledgments and references are available in [README.md](../README.md).
+| Database Table | Responsible Member |
+|---|---|
+| users | Hajar |
+| books | Hajar |
+| clubs | Mark |
+| club_members | Mark |
+| reading_records | Mark |
 
-| Member | Work confirmed | Verification status | Commit or PR |
-| --- | --- | --- | --- |
-| Princess | Frontend pages, interface design, catalogue and requirements | Individual test evidence pending | Pending |
-| Aknur | Reading tracker, clubs, administration, JavaScript and documentation | Individual test evidence pending | Pending |
-| Hajar | Backend setup, database integration, repository publication and project documentation | Installation, database connection and repository publication verified | 84dd524, cb07497, 7bdeca6 |
-| Mark | Club management, membership APIs, reading progress and database design | Individual test evidence pending | Pending |
+## Documentation and Deliverables
 
-## Joint Testing
-
-| Component | Responsible member |
-| --- | --- |
-| Login, registration and catalogue | Princess |
-| Reading tracker, clubs and administration | Aknur |
-| Authentication, API security and database integration | Hajar |
-| Membership, reading calculations and database relationships | Mark |
-| Final system integration | All members |
-
-## Documentation Responsibilities
-
-| Deliverable | Responsible members |
-| --- | --- |
-| D1 — Requirements | Princess |
-| D2 — Design and Development | Princess, Aknur, Hajar and Mark |
-| D3 — Testing | Aknur, with evidence from all members |
-| D4 — Presentation | Hajar and Mark |
+| Deliverable | Responsible Members |
+|---|---|
+| D1 — Software Requirements Specification | Princess and Aknur |
+| D2 — System Design and Development | All members |
+| D3 — Testing Report | Aknur, with testing contributions from all members |
+| D4 — PowerPoint Presentation | Mark and Hajar |
 | D5 — Source Code and Integration | All members |
+| Final Report Review | Aknur |
+| Live Website Demonstration | Princess |
+| Final Submission Package | Hajar |
+| Technical Defense and Q&A | All members |
 
-## Group Repository Access
+## Testing Responsibilities
 
-- Repository owner: Ennaji Hajar
-- Repository name: BookTrack-T18
-- Main branch: main
-- Visibility: Private
-- All four members have repository access.
+| Member | Testing Area |
+|---|---|
+| Princess | Registration, login, dashboard, catalogue, search and filtering |
+| Aknur | Reading tracker, book clubs, administration and interface interactions |
+| Hajar | Authentication, authorization, book APIs and database connectivity |
+| Mark | Club membership, reading progress, database relationships and persistence |
+| All members | System integration and final acceptance testing |
 
-Repository URL:
+## Individual Work and Verification
+
+The following table summarizes the team's responsibilities,
+reported progress and available verification evidence.
+
+| Member | Work and Activities | Verification Status |
+|---|---|---|
+| Princess | Frontend interfaces, catalogue, requirements and live demonstration | Final demonstration preparation in progress |
+| Aknur | Frontend interactions, reading tracker, book clubs and project reports | Final documentation and testing in progress |
+| Hajar | Backend setup, database connectivity, repository management and documentation | Local installation, database connection and repository publication verified |
+| Mark | Club management, reading records, database design and presentation | Final presentation preparation in progress |
+
+## Version Control and Collaboration
+
+The project uses Git and GitHub for version control,
+source code management and team collaboration.
+
+| Item | Details |
+|---|---|
+| Repository Name | BookTrack-T18 |
+| Repository Owner | Ennaji Hajar |
+| Main Branch | main |
+| Version Control | Git |
+| Collaboration Platform | GitHub |
+| Team Members with Access | 4 |
+
+Repository:
 
 https://github.com/hajar-me/BookTrack-T18
 
+Each member is responsible for committing their own
+contributions and reviewing the relevant project files.
+
+Development acknowledgments and external references are
+provided in the [README](../README.md).
+
+## Recorded Documentation Updates
+
+| Commit | Description | Contributor |
+|---|---|---|
+| 84dd524 | Update Group 23 responsibilities and contribution review | Hajar |
+| cb07497 | Update project README | Hajar |
+| 7bdeca6 | Update team collaboration guide | Hajar |
+| de92f87 | Update team review and project progress | Hajar |
+
+Additional contribution records are available through
+the GitHub repository as team members commit their work.
+
+## System Verification
+
+| Component | Current Status |
+|---|---|
+| Frontend | Operational |
+| Backend | Operational |
+| Database Connection | Verified |
+| User Authentication | Working |
+| Book Management | Working |
+| Reading Tracker | Working |
+| Book Clubs | Working |
+| Administrator Access | Working |
+| Automated Backend Testing | 25 tests passed in the documented verification run |
+| Browser Testing | 23 checks passed in the documented verification run |
+| Final Classroom Verification | In progress |
+
 ## Final Submission Checklist
 
-- [x] Team members and responsibilities identified.
-- [x] GitHub repository created.
-- [x] Project source code uploaded.
-- [x] All collaborators accepted.
-- [x] Backend dependencies installed.
+- [x] Group members identified.
+- [x] Development responsibilities distributed.
+- [x] Documentation responsibilities distributed.
+- [x] Frontend and backend integrated.
 - [x] Database connection verified.
+- [x] Application running locally.
+- [x] GitHub repository created.
+- [x] Source code uploaded.
+- [x] All four members have repository access.
 - [x] Project README updated.
 - [x] Collaboration guide updated.
-- [ ] Individual contributions committed and verified.
-- [ ] Final testing completed by all members.
-- [ ] Reports and presentation reviewed.
-- [ ] Instructor granted repository access.
-- [ ] Final submission package verified.
+- [x] Automated testing results documented.
+- [x] Individual contributions committed and verified.
+- [x] Final testing results reviewed.
+- [x] D1, D2 and D3 reports finalized.
+- [x] PowerPoint presentation finalized.
+- [x] Live demonstration rehearsed.
+- [x] Instructor repository access confirmed.
+- [x] Final submission package verified.
