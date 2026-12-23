@@ -323,20 +323,35 @@ async function initReading(){
     await loadBooks();await render();
 }
 async function initAdmin(){
+    let directory=[],userId=null;
+    const editor=$("#userEditor");
+    $("#cancelUser").onclick=()=>{editor.hidden=true;userId=null;};
+    handleForm(editor,async f=>{
+        const user=await api("/admin/users/"+userId,"PUT",formData(f));
+        if(user.id===session().id){sessionStorage.setItem("user",JSON.stringify(user));$("#navUser").textContent=user.name;}
+        editor.hidden=true; userId=null; await render(); alertMsg("Account updated.");
+    });
     const userList=$("#adminUsers"),recordList=$("#adminRecords"),form=$("#adminProgressForm");
     let editId=null;
     function resetEditor(){editId=null;form.reset();form.hidden=true;}
     async function render(){
         const [users,books,clubs,records]=await Promise.all([api("/admin/users"),api("/books"),api("/clubs"),api("/reading-records")]);
         $("#adminStats").innerHTML=stats([["Books",books.length],["Users",users.length],["Clubs",clubs.length],["Reading records",records.length]]);
+        directory=users;
         userList.innerHTML=users.map(user=>'<div class="record-row user-line"><div><strong>'+escapeHtml(user.name)+
             '</strong><div class="muted small">'+escapeHtml(user.email)+' · '+escapeHtml(user.role)+'</div></div>'+
-            (Number(user.id)!==Number(session().id)?action("Delete user","delete",user.id,"outline-danger"):'<span class="status-label">Your account</span>')+'</div>').join("")||empty("No users.");
+            action("Edit user","edit",user.id)+(Number(user.id)!==Number(session().id)?action("Delete user","delete",user.id,"outline-danger"):'<span class="status-label">Your account</span>')+'</div>').join("")||empty("No users.");
         recordList.innerHTML=renderReadingRows(records,true);
     }
     handleActions(userList,async(kind,id)=>{
+        if(kind==="edit"){
+            const user=directory.find(u=>u.id===id);
+            editor.elements.name.value=user.name;
+            editor.elements.email.value=user.email;
+            userId=id;editor.hidden=false;scrollToForm(editor);return;
+        }
         if(!confirm("Delete this user and their related records and clubs?"))return;
-        await api("/admin/users/"+id,"DELETE");resetEditor();await render();alertMsg("User deleted.");
+        await api("/admin/users/"+id,"DELETE");if(id===userId)editor.hidden=true;resetEditor();await render();alertMsg("User deleted.");
     });
     $("#cancelAdminProgressEdit").addEventListener("click",resetEditor);
     handleForm(form,async f=>{

@@ -27,7 +27,11 @@
 
 <div id="adminStats" class="stats-grid four-stats"><p class="muted">Loading statistics…</p></div>
 <div class="admin-links"><a class="btn btn-primary" href="books.html">Manage book catalogue</a> <a class="btn btn-outline-secondary" href="clubs.html">Manage book clubs</a></div>
-<section class="panel"><h2>Registered members</h2><div id="adminUsers"><p class="muted">Loading users…</p></div></section>
+<section class="panel"><h2>Registered members</h2><form id="userEditor" class="editor-form my-3" hidden>
+<label>Display name<input class="form-control" name="name" maxlength="100" required></label>
+<label>Email<input class="form-control" name="email" type="email" maxlength="100" required></label>
+<div class="action-row"><button class="btn btn-primary" type="submit">Save user</button>
+<button type="button" class="btn btn-outline-secondary" id="cancelUser">Cancel</button></div></form><div id="adminUsers"><p class="muted">Loading users…</p></div></section>
 <section class="panel"><h2 id="adminRecordHeading">All reading records</h2>
 <form id="adminProgressForm" class="editor-form" hidden><p id="adminRecordLabel"></p><label>Pages read<input class="form-control" type="number" name="pages_read" min="0" max="2147483647" required></label><div class="action-row"><button type="submit" class="btn btn-primary">Update reading progress</button><button type="button" id="cancelAdminProgressEdit" class="btn btn-outline-secondary">Cancel</button></div></form>
 <div id="adminRecords"><p class="muted">Loading reading records…</p></div></section>
