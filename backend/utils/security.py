@@ -6,7 +6,8 @@ from flask import current_app
 from flask_jwt_extended import (
     JWTManager, current_user, jwt_required, get_jwt
 )
-from db import query_one
+from repository import get
+from models import User
 from utils.responses import ApiError, error
 
 jwt = JWTManager()
@@ -30,9 +31,8 @@ def find_user(_header, payload):
     except (ValueError, TypeError, KeyError):
         return None
     # Current DB role is authoritative, not the role stored in the token.
-    return query_one(
-        "SELECT id, name, email, role FROM users WHERE id=%s", (user_id,)
-    )
+    user = get(User, user_id)
+    return {k: getattr(user, k) for k in ("id", "name", "email", "role")} if user else None
 
 
 @jwt.user_lookup_error_loader

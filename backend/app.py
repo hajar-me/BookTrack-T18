@@ -1,10 +1,11 @@
 """BookTrack Flask REST API (no server-side HTML rendering)."""
 from flask import Flask
 from flask_cors import CORS
-import pymysql
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from repository import check_tables
 from werkzeug.exceptions import HTTPException
 from config import Config
-from db import close_db, query_one
+from db import close_db, configure
 from utils.responses import ApiError, error, success
 from utils.security import jwt
 from routes.auth import auth_bp
@@ -25,6 +26,7 @@ def create_app(test_config=None):
         raise RuntimeError("Run python setup_local.py and configure a secure JWT secret in .env.")
 
     CORS(app, resources={r"/api/.*": {"origins": app.config["FRONTEND_ORIGINS"]}})
+    configure(app)
     jwt.init_app(app)
     app.extensions["booktrack_blocklist"] = {}
     app.teardown_appcontext(close_db)
@@ -40,25 +42,21 @@ def create_app(test_config=None):
     @app.get("/api/health/db")
     def database_health():
         # Check that all five expected tables exist, not just the MySQL server.
-        query_one("SELECT 1 FROM users LIMIT 1")
-        query_one("SELECT 1 FROM books LIMIT 1")
-        query_one("SELECT 1 FROM clubs LIMIT 1")
-        query_one("SELECT 1 FROM club_members LIMIT 1")
-        query_one("SELECT 1 FROM reading_records LIMIT 1")
+        check_tables()
         return success(message="Database connection and expected tables are available.")
 
     @app.errorhandler(ApiError)
     def handle_api_error(exc):
         return error(exc.message, exc.status)
 
-    @app.errorhandler(pymysql.err.IntegrityError)
+    @app.errorhandler(IntegrityError)
     def handle_conflict(exc):
-        app.logger.warning("Database integrity constraint failed (code %s)", exc.args[0])
+        app.logger.warning("Database integrity constraint failed (code %s)", type(exc.orig).__name__ if hasattr(exc, "orig") else type(exc).__name__)
         return error("This operation conflicts with an existing record or database constraint.", 409)
 
-    @app.errorhandler(pymysql.MySQLError)
+    @app.errorhandler(SQLAlchemyError)
     def handle_database_error(exc):
-        app.logger.error("Database operation failed (code %s)", exc.args[0])
+        app.logger.error("Database operation failed (code %s)", type(exc.orig).__name__ if hasattr(exc, "orig") else type(exc).__name__)
         return error("Database operation failed. Check database setup or server availability.", 500)
 
     @app.errorhandler(HTTPException)

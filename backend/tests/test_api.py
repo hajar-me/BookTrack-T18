@@ -54,7 +54,7 @@ def test_route_count():
     routes = [(rule.rule, method) for rule in app.url_map.iter_rules()
               if rule.rule.startswith("/api/") and not rule.rule.startswith("/api/health")
               for method in rule.methods - {"HEAD", "OPTIONS"}]
-    assert len(routes) == 23
+    assert len(routes) == 24
 
 
 def test_register_ignores_role(client):

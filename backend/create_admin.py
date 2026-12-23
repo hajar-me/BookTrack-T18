@@ -2,7 +2,8 @@
 from getpass import getpass
 import re
 from app import create_app
-from db import query_one, execute, commit
+from repository import add, find, commit
+from models import User
 from utils.security import hash_password
 
 
@@ -20,13 +21,10 @@ def main():
         print("Password must have at least 8 characters and at most 72 UTF-8 bytes.")
         return
     with create_app().app_context():
-        if query_one("SELECT id FROM users WHERE email=%s", (email,)):
+        if find(User, email=email):
             print("This email is already in use; no existing account was changed.")
             return
-        execute(
-            "INSERT INTO users (name, email, password_hash, role) VALUES (%s,%s,%s,'admin')",
-            (name, email, hash_password(password)),
-        )
+        add(User(name=name, email=email, password_hash=hash_password(password), role="admin"))
         commit()
         print("Administrator created successfully.")
 
