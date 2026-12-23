@@ -185,6 +185,7 @@ async function initBooks() {
         grid.innerHTML = books.map(book => '<article class="book-card"><div class="cover">' + escapeHtml(book.title) +
             '</div><h3>' + escapeHtml(book.title) + '</h3><p>' + escapeHtml(book.author) + ' · ' + escapeHtml(book.genre) +
             '</p><small>' + Number(book.total_pages) + ' pages</small><div class="action-row">' +
+            '<a class="btn btn-outline-secondary" href="book.html?id='+Number(book.id)+'">Details</a>' +
             action("Add to tracker","track",book.id,"primary") +
             (isAdmin() ? action("Edit","edit",book.id) + action("Delete","delete",book.id,"outline-danger") : "") +
             '</div></article>').join("") || empty("No books match your search.");
@@ -356,6 +357,24 @@ async function initAdmin(){
     });
     await render();
 }
+async function initDetail(){
+    const id=Number(new URLSearchParams(location.search).get("id"));
+    const panel=$("#detail");
+    if(!Number.isSafeInteger(id)||id<1){panel.textContent="Invalid book link.";return;}
+    try {
+        const [book,records]=await Promise.all([api("/books/"+id),api("/reading-records?scope=mine")]);
+        const tracked=records.find(r=>r.book_id===id);
+        document.title=book.title+" | BookTrack";
+        panel.innerHTML='<header class="page-header"><h1>'+escapeHtml(book.title)+'</h1><p>'+
+            escapeHtml(book.author)+' · '+escapeHtml(book.genre)+' · '+book.total_pages+' pages</p></header>'+
+            (tracked?progressBar(tracked)+'<p class="mt-4"><a class="btn btn-primary" href="progress.html">Update progress</a></p>':
+                action("Add to tracker","track",id,"primary"));
+        handleActions(panel,async()=>{
+            await api("/reading-records","POST",{book_id:id,pages_read:0});
+            location.href="progress.html";
+        });
+    } catch(error){panel.textContent="Book unavailable.";throw error;}
+}
 async function init(){
     const page=document.body.dataset.page;
     const protectedPage=document.body.dataset.protected==="true";
@@ -367,6 +386,7 @@ async function init(){
     try{
         if(page==="login"||page==="register")initAuth(page);
         else if(page==="dashboard")await initDashboard();
+        else if(page==="book")await initDetail();
         else if(page==="books")await initBooks();
         else if(page==="clubs")await initClubs();
         else if(page==="progress")await initReading();
