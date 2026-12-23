@@ -247,3 +247,11 @@ def test_all_protected_routes_require_login(client):
         for method in route.methods - {"OPTIONS", "HEAD"}:
             response = client.open(path, method=method, json={})
             assert response.status_code == 401 and response.json["success"] is False
+
+
+def test_duplicate_email_different_case(client):
+    first = register(client, email="hajar@example.test")
+    assert first.status_code == 201
+
+    second = register(client, email="HAJAR@example.test")
+    assert second.status_code == 409
