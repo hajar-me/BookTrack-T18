@@ -213,3 +213,37 @@ def test_password_hash_unit():
     assert value != "StrongTestPass!"
     assert verify_password("StrongTestPass!", value)
     assert not verify_password("WrongPassword!", value)
+
+
+def test_pagination(client):
+    auth = admin(client)
+    ids = [create_book(client, auth) for _ in range(3)]
+    result = client.get("/api/books?page=2&size=2", headers=auth).json["data"]
+    assert result["total"] == 3 and [b["id"] for b in result["items"]] == ids[2:]
+    for query in ("size=0", "size=101", "page=abc", "page=-1"):
+        assert client.get("/api/books?" + query, headers=auth).status_code == 400
+
+
+def test_account_update(client):
+    auth, regular = admin(client), reader(client)
+    path = "/api/admin/users/2"
+    data = {"name": "New", "email": "new@example.test"}
+    assert client.put(path, headers=regular, json=data).status_code == 403
+    assert client.put(path, headers=auth, json=dict(data, role="admin")).status_code == 400
+    assert client.put(path, headers=auth, json=dict(data, email="admin@example.test")).status_code == 409
+    updated = client.put(path, headers=auth, json=data)
+    assert updated.status_code == 200 and updated.json["data"]["role"] == "user"
+    assert login(client, data["email"])
+
+
+def test_all_protected_routes_require_login(client):
+    endpoints = [r for r in client.application.url_map.iter_rules()
+                 if r.rule.startswith("/api/") and not r.rule.startswith("/api/health")
+                 and r.rule not in ("/api/auth/login", "/api/auth/register")]
+    assert len(endpoints) == 22
+    import re
+    for route in endpoints:
+        path = re.sub(r"<int:\w+>", "1", route.rule)
+        for method in route.methods - {"OPTIONS", "HEAD"}:
+            response = client.open(path, method=method, json={})
+            assert response.status_code == 401 and response.json["success"] is False
