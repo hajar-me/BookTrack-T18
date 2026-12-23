@@ -1,0 +1,23 @@
+PASS | Account created
+PASS | Invalid password rejected
+PASS | Reader dashboard opened
+PASS | Reader redirected from admin
+PASS | Second catalogue page shown
+PASS | Search returned Atomic Habits alone
+PASS | Book detail showed 320 pages
+PASS | Record created at zero
+PASS | 80 of 320 displayed as 25%
+PASS | Progress survived reload
+PASS | Record removed
+PASS | Joined and left club
+PASS | Club created with membership
+PASS | Club renamed
+PASS | Club removed
+PASS | Logout returned to login
+PASS | Admin listed new account
+PASS | Admin updated reader name
+PASS | Admin deleted disposable user
+PASS | Admin added title
+PASS | Admin edited page count
+PASS | Admin removed title
+PASS | Seeded reader dashboard showed The Hobbit
