@@ -5,8 +5,10 @@
 The BookTrack project was imported after the initial version was working. The history includes the imported baseline and AI-assisted changes. New work should be committed by the person performing and reviewing it.
 
 1. Run Publish_GitHub.bat to create the private repository, or use VS Code's Source Control to publish it.
-2. Invite all group members as collaborators and arrange access for the instructor.
-3. Each member clones the repository and configures Git using their own name and email.
+2. From the repository Settings → Collaborators, invite PrincessAVincent, hallyyeva2606-afk and Rannnisfootstool (confirm the spelling against their profiles). Arrange access for the instructor. Each member must accept the invitation.
+
+   Planned private repository: https://github.com/hajar-me/BookTrack-T18 (not published yet).
+3. Each member clones the repository after accepting the invitation and configures Git using their own name and GitHub-associated email. Do not copy another member’s identity or rewrite the existing history to assign work to others.
 
 ## Making a change
 

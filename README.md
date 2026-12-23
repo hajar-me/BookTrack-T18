@@ -6,7 +6,16 @@ BookTrack is a web application for readers who want to keep track of their books
 
 ## Team
 
-The project is a four-member group assignment. Hajar Ennaji is responsible for backend work. The group should complete the names and confirm each person's actual contributions in [the team review sheet](docs/TEAM_REVIEW.md).
+Group 23 has four members. The agreed work split is:
+
+| Member | Student ID | GitHub | Area |
+| --- | --- | --- | --- |
+| Princess A Vincent | 202353080034 | PrincessAVincent | Frontend: accounts, dashboard, catalogue, shared design |
+| Hallyyeva Aknur | 202353080199 | hallyyeva2606-afk | Frontend: tracker, clubs, admin, JavaScript |
+| Ennaji Hajar | 202353080156 | hajar-me | Backend and database: accounts, books, security |
+| Githuki Mark Gachoka | 202353080171 | Rannnisfootstool | Backend and database: clubs, membership, tracking |
+
+See [team responsibilities and actual contribution log](docs/TEAM_REVIEW.md).
 
 ## Technologies
 
@@ -57,6 +66,15 @@ These accounts are for a fresh local demo database. If BookTrack already exists 
 | qa/ | Browser test script |
 
 The database has five related tables: users, books, clubs, club_members and reading_records. The API has 24 business endpoints. See [API guide](backend/API_GUIDE.md) for the routes and examples.
+
+## Reports and presentation
+
+- [D1 — Requirements](docs/D1_SRS_BookTrack.pdf)
+- [D2 — Design and development](docs/D2_Design_Development_BookTrack.pdf)
+- [D3 — Testing](docs/D3_Test_Report_BookTrack.pdf)
+- [D4 — PowerPoint](docs/D4_BookTrack.pptx)
+
+Editable report originals are in the same folder.
 
 ## Testing
 
