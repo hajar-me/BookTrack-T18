@@ -164,13 +164,24 @@ async function initBooks() {
         [...new Set(all.map(book=>book.genre))].sort().forEach(genre=>filter.add(new Option(genre,genre)));
         if ([...filter.options].some(option=>option.value===selected)) filter.value=selected;
     }
-    async function render() {
+    let page=1;
+    async function render(target=1) {
         const sequence = ++requestNumber;
         const params = new URLSearchParams();
         if (search.value.trim()) params.set("search",search.value.trim());
         if (filter.value) params.set("genre",filter.value);
-        const books = await api("/books" + (params.size ? "?" + params : ""));
+        params.set("page",target);
+        params.set("size",10);
+        const result = await api("/books?"+params);
         if (sequence !== requestNumber) return;
+        const pages=Math.max(1,Math.ceil(result.total/result.size));
+        if(target>pages)return render(pages);
+        page=target;
+        const books=result.items;
+        $("#pager").hidden=pages===1;
+        $("#previousPage").disabled=page===1;
+        $("#nextPage").disabled=page===pages;
+        $("#pageInfo").textContent="Page "+page+" of "+pages+" · "+result.total+" books";
         grid.innerHTML = books.map(book => '<article class="book-card"><div class="cover">' + escapeHtml(book.title) +
             '</div><h3>' + escapeHtml(book.title) + '</h3><p>' + escapeHtml(book.author) + ' · ' + escapeHtml(book.genre) +
             '</p><small>' + Number(book.total_pages) + ' pages</small><div class="action-row">' +
@@ -178,6 +189,8 @@ async function initBooks() {
             (isAdmin() ? action("Edit","edit",book.id) + action("Delete","delete",book.id,"outline-danger") : "") +
             '</div></article>').join("") || empty("No books match your search.");
     }
+    $("#previousPage").onclick=()=>render(page-1).catch(reportError);
+    $("#nextPage").onclick=()=>render(page+1).catch(reportError);
     search.addEventListener("input",()=>{clearTimeout(timer); timer=setTimeout(()=>render().catch(reportError),250);});
     filter.addEventListener("change",()=>render().catch(reportError));
     $("#cancelBookEdit").addEventListener("click",resetEditor);

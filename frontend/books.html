@@ -35,7 +35,11 @@
 <section class="panel"><div class="toolbar">
 <label class="filter-label">Search<input id="bookSearch" class="form-control" placeholder="Title, author or genre"></label>
 <label class="filter-label">Genre<select id="genreFilter" class="form-select"><option value="">All genres</option></select></label>
-</div><div id="bookGrid" class="book-grid"><p class="muted">Loading books…</p></div></section>
+</div><div id="bookGrid" class="book-grid"><p class="muted">Loading books…</p></div>
+<nav class="action-row justify-content-center mt-4" aria-label="Catalogue pages" id="pager" hidden>
+<button class="btn btn-outline-secondary" id="previousPage">Previous</button>
+<span id="pageInfo" role="status"></span>
+<button class="btn btn-outline-secondary" id="nextPage">Next</button></nav></section>
 </main>
 <footer><div class="container">© 2026 BookTrack · Book Club &amp; Reading Tracker</div></footer>
 <script src="vendor/bootstrap.bundle.min.js"></script>
