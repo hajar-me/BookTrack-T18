@@ -2,94 +2,142 @@
 
 **Software Project Training | Topic T-18 — Book Club & Reading Tracker**
 
-BookTrack is a web application for readers who want to keep track of their books and reading progress. Readers can browse the catalogue, join book clubs and manage their personal reading records. An administrator can manage books, accounts and records.
+BookTrack is a web application that allows readers to discover books, track their reading progress and participate in book clubs. Administrators can manage books, user accounts and reading records.
 
-## Team
+## Team Members — Group 23
 
-Group 23 has four members. The agreed work split is:
-
-| Member | Student ID | GitHub | Area |
+| Member | Student ID | GitHub | Responsibility |
 | --- | --- | --- | --- |
-| Princess A Vincent | 202353080034 | PrincessAVincent | Frontend: accounts, dashboard, catalogue, shared design |
-| Hallyyeva Aknur | 202353080199 | hallyyeva2606-afk | Frontend: tracker, clubs, admin, JavaScript |
-| Ennaji Hajar | 202353080156 | hajar-me | Backend and database: accounts, books, security |
-| Githuki Mark Gachoka | 202353080171 | Rannnisfootstool | Backend and database: clubs, membership, tracking |
+| Princess A Vincent | 202353080034 | PrincessAVincent | Frontend development: accounts, dashboard, catalogue and interface design |
+| Hallyyeva Aknur | 202353080199 | hallyyeva2606-afk | Frontend development: reading tracker, book clubs, administration and JavaScript |
+| Ennaji Hajar | 202353080156 | hajar-me | Backend and database development: authentication, security, users and books |
+| Githuki Mark Gachoka | 202353080171 | Rannnisfootstool | Backend and database development: clubs, membership and reading progress |
 
-See [team responsibilities and actual contribution log](docs/TEAM_REVIEW.md).
+Detailed responsibilities and contributions are available in [TEAM_REVIEW.md](docs/TEAM_REVIEW.md).
 
 ## Technologies
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | HTML, CSS, Bootstrap, JavaScript |
-| Backend | Python, Flask, SQLAlchemy, PyMySQL |
-| Database | MySQL (also tested with MariaDB) |
+| Presentation layer | HTML, CSS, Bootstrap and JavaScript |
+| Business logic layer | Python and Flask |
+| Data access layer | SQLAlchemy, PyMySQL and MySQL/MariaDB |
 
-The browser sends HTTP requests to the Flask API. API routes call service functions, which apply the business rules. SQLAlchemy and PyMySQL handle access to the database.
+The frontend communicates with the Flask REST API through HTTP requests. The backend processes business rules and interacts with the database to retrieve and store information.
 
-## Main features
+## Main Features
 
-- Register, log in and log out.
-- Browse, search and filter the book catalogue.
-- Open a book's details and record reading progress.
-- Create a book club, join or leave a club and view members.
-- Manage books and accounts with administrator permissions.
+- User registration, login and logout.
+- User authentication and role-based authorization.
+- Book catalogue with search, filtering and pagination.
+- Individual book details.
+- Personal reading progress and reading-status tracking.
+- Book club creation and membership management.
+- Administrator management of books and user accounts.
 
-## Run locally
+## Database
 
-Requirements: Python 3, XAMPP with MySQL/MariaDB and an internet connection for the first installation.
+The database contains five related tables:
 
-1. Start MySQL in XAMPP.
-2. Run `Start_BookTrack.bat` from the project folder.
-3. Keep the two server windows open.
-4. Open http://127.0.0.1:5500/index.html.
+- `users`
+- `books`
+- `clubs`
+- `club_members`
+- `reading_records`
 
-Flask runs on port 5000 and the frontend runs on port 5500. For manual setup, see [START_HERE.md](START_HERE.md).
+Primary keys, foreign keys and database constraints are used to maintain data integrity.
 
-### Sample accounts
+## Running the Project
+
+### Requirements
+
+- Python 3
+- XAMPP with MySQL/MariaDB
+- Internet connection for the initial dependency installation
+
+### Instructions
+
+1. Start MySQL in the XAMPP Control Panel.
+2. Open the BookTrack project folder.
+3. Run `Start_BookTrack.bat`.
+4. Keep both server windows running.
+5. Open the following address in your browser:
+
+http://127.0.0.1:5500/index.html
+
+The backend runs on port 5000 and the frontend runs on port 5500.
+
+For manual installation and configuration, see [START_HERE.md](START_HERE.md).
+
+## Demo Accounts
 
 | Role | Email | Password |
 | --- | --- | --- |
 | Administrator | admin@example.test | AdminDemo42! |
 | Reader | reader@example.test | ReaderDemo42! |
 
-These accounts are for a fresh local demo database. If BookTrack already exists in MySQL, the launcher keeps its data. Use the existing accounts in that case. Do not reuse the sample passwords or publish private environment settings.
+These accounts are intended for a fresh local demonstration database. If an existing BookTrack database is detected, its records are preserved.
 
-## Folder structure
+Do not reuse the demonstration passwords or publish private environment settings.
 
-| Folder | Contents |
+## Project Structure
+
+| Folder | Description |
 | --- | --- |
-| frontend/ | HTML pages, styles, JavaScript and Bootstrap |
+| frontend/ | HTML pages, CSS stylesheets, JavaScript and Bootstrap |
 | backend/ | Flask application, API routes, services, models and tests |
-| database/ | Schema, seed data and combined installation SQL |
-| docs/ | Requirements, design and testing reports, slides and test evidence |
-| qa/ | Browser test script |
+| database/ | Database schema, seed data and installation SQL |
+| docs/ | Project reports, presentation and testing evidence |
+| qa/ | Browser testing script |
 
-The database has five related tables: users, books, clubs, club_members and reading_records. The API has 24 business endpoints. See [API guide](backend/API_GUIDE.md) for the routes and examples.
+## API Documentation
 
-## Reports and presentation
+The application provides 24 business API endpoints covering authentication, books, users, clubs, membership and reading records.
 
-- [D1 — Requirements](docs/D1_SRS_BookTrack.pdf)
-- [D2 — Design and development](docs/D2_Design_Development_BookTrack.pdf)
-- [D3 — Testing](docs/D3_Test_Report_BookTrack.pdf)
-- [D4 — PowerPoint](docs/D4_BookTrack.pptx)
+For endpoint details and examples, see the [API Guide](backend/API_GUIDE.md).
 
-Editable report originals are in the same folder.
+## Project Deliverables
+
+| Deliverable | Document |
+| --- | --- |
+| D1 — Requirements | [Software Requirements Specification](docs/D1_SRS_BookTrack.pdf) |
+| D2 — Design and Development | [System Design and Development Report](docs/D2_Design_Development_BookTrack.pdf) |
+| D3 — Testing | [Test Report](docs/D3_Test_Report_BookTrack.pdf) |
+| D4 — Presentation | [Project Presentation](docs/D4_BookTrack.pptx) |
+| D5 — Source Code | Available in this repository |
+
+Editable report documents are included in the docs folder.
 
 ## Testing
 
-From the backend folder, using its virtual environment:
+From the backend folder, run:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The automated verification on 23 December 2026 passed 25 pytest cases and 23 browser checks. Details and evidence are in [the test notes](backend/TEST_NOTES.md) and docs. Each team member should also run the project and record their own checks.
+The automated verification performed on 23 December 2026 recorded:
 
-## References and assistance
+- 25 passing pytest cases.
+- 23 passing browser checks.
 
-The frontend is based on the group's Chapter & Co. prototype. ChatGPT assisted with implementation, integration, refactoring, tests and documentation. The repository history records both the imported project and assisted revisions. Individual contributions should be recorded as the team completes and reviews its work.
+Test details and evidence are available in [TEST_NOTES.md](backend/TEST_NOTES.md). Individual team members should record their own final verification results.
 
-Bootstrap 5.3.3 is included under the MIT license (frontend/vendor/BOOTSTRAP-LICENSE.txt). The frontend also uses optional Google Fonts.
+## GitHub Repository
 
-This application is intended for a local classroom demonstration. See [backend notes](backend/README.md) for the limitations.
+- Repository: BookTrack-T18
+- Owner: hajar-me
+- Main branch: main
+- Visibility: Private
+
+https://github.com/hajar-me/BookTrack-T18
+
+All four group members have access to the repository.
+
+## Acknowledgments and Limitations
+
+The frontend is based on the group's Chapter & Co. prototype. AI assistance was used during implementation, integration, testing and documentation. Individual team contributions are documented in the team review file.
+
+Bootstrap 5.3.3 is included under the MIT license. The frontend also uses optional Google Fonts.
+
+BookTrack is intended for a local classroom demonstration. See [backend notes](backend/README.md) for known limitations.
