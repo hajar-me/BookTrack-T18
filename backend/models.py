@@ -52,5 +52,4 @@ class Record(Base):
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     book_id = Column(Integer, ForeignKey("books.id", ondelete="CASCADE"), nullable=False)
     pages_read = Column(Integer, nullable=False, default=0)
-    status = Column(String(16), nullable=False, default="not_started")
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())

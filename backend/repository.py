@@ -72,3 +72,15 @@ def clubs(viewer, key=None):
 def members(key):
     return session().execute(select(Member, User.name).join(User).where(
         Member.club_id == key).order_by(Member.joined_at, Member.id))
+
+
+def sync_legacy(key, status):
+    """Keep the former status column correct on existing XAMPP installations."""
+    from sqlalchemy import inspect, text
+    engine = session().get_bind()
+    if engine.dialect.name != "mysql":
+        return
+    columns = inspect(session().connection()).get_columns("reading_records")
+    if any(field["name"] == "status" for field in columns):
+        session().execute(text("UPDATE reading_records SET status=:value WHERE id=:key"),
+                          {"value": status, "key": key})

@@ -45,7 +45,6 @@ CREATE TABLE IF NOT EXISTS reading_records (
     user_id INT NOT NULL,
     book_id INT NOT NULL,
     pages_read INT NOT NULL DEFAULT 0,
-    status ENUM('not_started','reading','completed') NOT NULL DEFAULT 'not_started',
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT uq_user_book UNIQUE (user_id,book_id),
     CONSTRAINT fk_record_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,

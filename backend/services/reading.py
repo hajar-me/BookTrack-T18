@@ -49,8 +49,8 @@ def save(data, key=None):
     else:
         row = owned(key, True)
     row.pages_read = int_field(data, "pages_read", 0, book.total_pages, default=0 if key is None else None)
-    row.status = reading_status(row.pages_read, book.total_pages)
     repo.add(row)
+    repo.sync_legacy(row.id, reading_status(row.pages_read, book.total_pages))
     result = detail(row.id)
     repo.commit()
     return result

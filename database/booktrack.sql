@@ -45,7 +45,6 @@ CREATE TABLE IF NOT EXISTS reading_records (
     user_id INT NOT NULL,
     book_id INT NOT NULL,
     pages_read INT NOT NULL DEFAULT 0,
-    status ENUM('not_started','reading','completed') NOT NULL DEFAULT 'not_started',
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT uq_user_book UNIQUE (user_id,book_id),
     CONSTRAINT fk_record_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
@@ -92,10 +91,10 @@ INSERT INTO club_members (club_id,user_id) SELECT 2, 2 WHERE @load_demo = 1;
 INSERT INTO club_members (club_id,user_id) SELECT 2, 4 WHERE @load_demo = 1;
 INSERT INTO club_members (club_id,user_id) SELECT 3, 4 WHERE @load_demo = 1;
 INSERT INTO club_members (club_id,user_id) SELECT 3, 3 WHERE @load_demo = 1;
-INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 2, 1, 155, 'reading' WHERE @load_demo = 1;
-INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 2, 2, 288, 'completed' WHERE @load_demo = 1;
-INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 2, 3, 0, 'not_started' WHERE @load_demo = 1;
-INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 3, 6, 92, 'reading' WHERE @load_demo = 1;
-INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 4, 7, 344, 'reading' WHERE @load_demo = 1;
-INSERT INTO reading_records (user_id,book_id,pages_read,status) SELECT 3, 14, 320, 'completed' WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read) SELECT 2, 1, 155 WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read) SELECT 2, 2, 288 WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read) SELECT 2, 3, 0 WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read) SELECT 3, 6, 92 WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read) SELECT 4, 7, 344 WHERE @load_demo = 1;
+INSERT INTO reading_records (user_id,book_id,pages_read) SELECT 3, 14, 320 WHERE @load_demo = 1;
 COMMIT;

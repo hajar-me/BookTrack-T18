@@ -36,7 +36,7 @@ def save(data, key=None):
         for record in repo.book_records(key):
             if record.pages_read > pages:
                 raise ApiError("Total pages cannot be less than existing reading progress.", 409)
-            record.status = reading_status(record.pages_read, pages)
+            repo.sync_legacy(record.id, reading_status(record.pages_read, pages))
     book.title = text_field(data, "title", 200)
     book.author = text_field(data, "author", 100)
     book.genre = text_field(data, "genre", 100)
