@@ -51,10 +51,21 @@ async function api(path, method = "GET", data = undefined) {
 function reportError(error) { alertMsg(error.message || "Something went wrong.","danger"); }
 async function withBusy(button, action) {
     if (button?.disabled) return;
-    if (button) button.disabled = true;
+    if (button) {
+        button.disabled = true;
+        button.setAttribute("aria-busy","true");
+        const spinner=document.createElement("span");
+        spinner.className="spinner-border spinner-border-sm me-2";
+        spinner.setAttribute("aria-hidden","true");
+        button.prepend(spinner);
+    }
     try { await action(); }
     catch (error) { reportError(error); }
-    finally { if (button) button.disabled = false; }
+    finally { if (button) {
+        button.querySelector(".spinner-border")?.remove();
+        button.removeAttribute("aria-busy");
+        button.disabled = false;
+    } }
 }
 function handleForm(form, fn) {
     form.addEventListener("submit", event => {
