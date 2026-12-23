@@ -5,7 +5,8 @@ See ../START_HERE.md for Windows setup, database import and sample accounts. Run
 ## 6. Files
 
 - app.py — application factory, API registration, JSON error handlers.
-- config.py / db.py — environment settings and PyMySQL data access.
+- config.py and db.py configure the database and request sessions.
+- services/ contains business rules. repository.py and models.py handle database access with SQLAlchemy and PyMySQL.
 - routes/ — five modules for authentication, books, clubs, reading, admins.
 - utils/ — JWT, password hashing, authorization, validation and JSON responses.
 - setup_local.py — generates private local environment settings.

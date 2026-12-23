@@ -1,7 +1,5 @@
-# Developer verification
+# Verification on 23 December 2026
 
-22 pytest checks passed with the bundled SQLite test adapter. The same 22 checks passed with a separate temporary MariaDB 11.8.9 test fixture using the supplied schema and Flask/PyMySQL. One unrelated pytest plugin deprecation warning appeared. The bundled pytest command uses SQLite to avoid touching your data.
+From backend run python -m pytest -q. All 25 cases passed in isolated SQLite, including seven unit cases. Chromium passed 23 browser checks using temporary MariaDB 11.8.9 and the initial seed rows. Running prepare_demo twice preserved the table counts of 4 users, 15 books, 3 clubs, 7 memberships and 6 reading records.
 
-The database setup script was tested against an empty local MariaDB instance and rerun against populated tables. Reimporting the combined SQL kept the original counts of 4 users, 15 books, 3 clubs, 7 memberships and 6 reading records. Both seeded logins worked via Flask. The reader saw 3 personal reading records and the administrator saw all 6.
-
-An earlier frontend test used jsdom with Flask and a temporary SQLite adapter. Testing on Windows, the batch launcher, XAMPP settings and live browser rendering remain local checks. This file records developer checks only.
+See docs/D3_Test_report.pdf and docs/evidence. For a repeat browser run use a disposable seeded database only. Start the website and API on ports 5500 and 5000. With Node and Playwright installed, run npx playwright install chromium then node qa/browser.cjs from the root. This changes demo data and replaces screenshots. Manual team checks and the Windows launcher require a separate run on the classroom laptop.

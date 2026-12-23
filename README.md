@@ -21,8 +21,8 @@ Never use these sample passwords on a public deployment. Existing installations 
 
 ## Architecture and features
 
-- **Frontend:** eight HTML pages, CSS, Bootstrap 5, vanilla JavaScript and Fetch API.
-- **Backend:** Python Flask REST API (23 business routes), PyMySQL, JWT, bcrypt, input validation and role checks.
+- **Frontend:** nine HTML pages, CSS, Bootstrap 5, vanilla JavaScript and Fetch API.
+- **Backend:** Python Flask REST API (24 business routes), SQLAlchemy, PyMySQL, JWT, bcrypt, input validation and role checks.
 - **Database:** MySQL/MariaDB, five related tables with foreign keys.
 - **Modules:** book catalogue (CRUD, search and filter), reading tracker (CRUD and calculated progress), book clubs (CRUD and membership).
 - **Authentication:** registration, login and logout, user and administrator roles.
@@ -50,3 +50,7 @@ The automated test fixture uses isolated data and does not modify the live class
 The interface is adapted from the team's Chapter & Co. prototype, with AI-assisted implementation and integration. Bootstrap 5.3.3 is supplied under the MIT license (see `frontend/vendor/BOOTSTRAP-LICENSE.txt`). Optional fonts are Google Fonts. See [backend README](backend/README.md) for known local-demo limitations, including in-memory JWT revocation.
 
 This repository starts from the already integrated project; the imported baseline is not a reconstruction of past development history.
+
+## Course materials
+
+See docs for D1 requirements, D2 design and development, D3 test results and D4 slides. The manual plan is a blank worksheet for the team's separate rehearsal. DEFENSE.md gives a ten-minute walkthrough. See SUBMISSION.md for packaging and publishing. The project includes AI-assisted refactoring, tests and documentation. Everyone should review and explain the code they submit.

@@ -1,7 +1,7 @@
 # BookTrack frontend
 
 Adapted from the team's Chapter & Co. prototype, using HTML, CSS, Bootstrap 5
-and vanilla JavaScript. The eight pages now use Flask REST endpoints rather than
+and vanilla JavaScript. The nine pages now use Flask REST endpoints rather than
 browser-only demo tables. Start the server on port 5500 from this folder:
 
     python -m http.server 5500

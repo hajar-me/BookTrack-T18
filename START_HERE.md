@@ -37,4 +37,4 @@ For an existing database without an administrator, use the backend virtual envir
 ## Team checks
 Sign in as the sample reader. The Hobbit should show 155 of 310 pages. Update it, refresh, and confirm the change. Join Beyond Earth and check the dashboard. Log out and sign in as the administrator to confirm the reader's progress is visible. Add a book and search for it as a reader. Record your own results for the course.
 
-See backend/API_GUIDE.md for the 23 routes and backend/TEST_NOTES.md for developer checks.
+See backend/API_GUIDE.md for the 24 routes and backend/TEST_NOTES.md for developer checks.
